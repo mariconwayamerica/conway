@@ -1,4 +1,5 @@
 from odoo import api, fields, models, tools
+from odoo.tools import format_date
 
 
 class InvoiceVendorBillReport(models.Model):
@@ -39,6 +40,9 @@ class InvoiceVendorBillReport(models.Model):
     vendor_bill_ids = fields.Many2many(
         'account.move', string='Vendor Bills',
         compute='_compute_purchase_links')
+    vendor_bill_dates = fields.Char(
+        string='Vendor Bill Dates',
+        compute='_compute_purchase_links')
 
     @api.model
     def _selection_state(self):
@@ -54,8 +58,11 @@ class InvoiceVendorBillReport(models.Model):
             purchases = line.sale_order_id._get_purchase_orders()
             line.purchase_order_ids = purchases
             line.vendor_id = purchases.partner_id[:1]
-            line.vendor_bill_ids = purchases.invoice_ids.filtered(
-                lambda m: m.state != 'cancel')
+            bills = purchases.invoice_ids.filtered(lambda m: m.state != 'cancel')
+            line.vendor_bill_ids = bills
+            line.vendor_bill_dates = ', '.join(
+                format_date(self.env, bill.invoice_date)
+                for bill in bills if bill.invoice_date)
 
     def init(self):
         tools.drop_view_if_exists(self.env.cr, self._table)

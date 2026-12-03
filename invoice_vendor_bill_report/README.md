@@ -4,7 +4,7 @@ Adds **Accounting > Reporting > Statement Reports > Invoice and Vendor Bill**.
 
 One row per customer invoice, showing:
 invoice, date, customer, Original Customer PO Number, total, payment status,
-sales order, purchase order(s), vendor, and vendor bill(s).
+sales order, purchase order(s), vendor, vendor bill(s), and vendor bill dates.
 
 ## How links are found
 - Invoice -> Sales Order: invoice lines linked to sales order lines (SQL view).

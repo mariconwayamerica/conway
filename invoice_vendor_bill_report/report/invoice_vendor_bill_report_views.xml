@@ -17,6 +17,7 @@
                 <field name="state" optional="hide"/>
                 <field name="company_id" groups="base.group_multi_company" optional="hide"/>
                 <field name="currency_id" column_invisible="True"/>
+                <field name="vendor_bill_dates"/>
             </list>
         </field>
     </record>
